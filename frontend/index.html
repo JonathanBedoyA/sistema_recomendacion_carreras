@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Recomendación Vocacional ITT</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>ITT - Sistema de Recomendación Vocacional</span>
+            </div>
+            <nav class="nav">
+                <a href="#inicio">Inicio</a>
+                <a href="#test">Test</a>
+                <a href="#carreras">Carreras</a>
+                <a href="#contacto">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Página de Inicio -->
+        <section id="inicio" class="page active">
+            <div class="hero">
+                <div class="container">
+                    <div class="hero-content">
+                        <h1>Sistema Vocacional ITT</h1>
+                        <p>Proyecto de IA para asistir en la elección de carrera profesional mediante test vocacional interactivo, exclusivo para el Instituto Tecnológico de Tijuana.</p>
+                        <div class="hero-stats">
+                            <div class="stat">
+                                <span class="stat-number">22</span>
+                                <span class="stat-label">Carreras Disponibles</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">98%</span>
+                                <span class="stat-label">Precisión del Sistema</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">1000+</span>
+                                <span class="stat-label">Estudiantes Orientados</span>
+                            </div>
+                        </div>
+                        <button class="btn-primary" onclick="startTest()">
+                            <i class="fas fa-play"></i>
+                            Comenzar Test Vocacional
+                        </button>
+                    </div>
+                    <div class="hero-image">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Página del Test -->
+        <section id="test" class="page">
+            <div class="container">
+                <div class="test-container">
+                    <!-- Cuestionario digital validado -->
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <span class="progress-text" id="progressText">Pregunta 1 de 5</span>
+                    </div>
+
+                    <!-- Question Card -->
+                    <div class="question-card" id="questionCard">
+                        <h2 class="question-title" id="questionTitle">Cargando pregunta...</h2>
+                        <div class="question-options" id="questionOptions">
+                            <!-- Opciones se generan dinámicamente -->
+                        </div>
+                        <div class="question-navigation">
+                            <button class="btn-secondary" id="prevBtn" onclick="previousQuestion()" disabled>
+                                <i class="fas fa-arrow-left"></i>
+                                Anterior
+                            </button>
+                            <button class="btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>
+                                Siguiente
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Página de Resultados -->
+        <section id="resultados" class="page">
+            <div class="container">
+                <div class="results-container">
+                    <h1 class="results-title">Tus Resultados</h1>
+                    <div class="results-summary" id="resultsSummary">
+                        <!-- Resumen de resultados -->
+                    </div>
+                    <div class="recommended-careers" id="recommendedCareers">
+                        <!-- Carreras recomendadas -->
+                    </div>
+                    <div class="results-actions">
+                        <button class="btn-primary" onclick="downloadResults()">
+                            <i class="fas fa-download"></i>
+                            Descargar Resultados
+                        </button>
+                        <button class="btn-secondary" onclick="restartTest()">
+                            <i class="fas fa-redo"></i>
+                            Realizar Test Nuevamente
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Página de Carreras -->
+        <section id="carreras" class="page">
+            <div class="container">
+                <div class="hero">
+                    <h1>Carreras del ITT</h1>
+                    <p>Explora todas las carreras disponibles en el Instituto Tecnológico de Tijuana</p>
+                    <div class="careers-filter">
+                        <input type="text" id="careerSearch" placeholder="Buscar carrera..." onkeyup="filterCareers()">
+                        <select id="areaFilter" onchange="filterCareers()">
+                            <option value="">Todas las áreas</option>
+                            <option value="ingenieria">Ingeniería</option>
+                            <option value="tecnologia">Tecnología</option>
+                            <option value="administracion">Administración</option>
+                            <option value="sistemas">Sistemas</option>
+                        </select>
+                    </div>
+                    <div class="careers-grid" id="careersGrid">
+                        <div class="career-card">
+                            <h3>Ingeniería en Sistemas Computacionales</h3>
+                            <p>Forma profesionales capaces de diseñar, desarrollar e implementar sistemas computacionales.</p>
+                            <span class="career-area">Sistemas</span>
+                        </div>
+                        <div class="career-card">
+                            <h3>Ingeniería Industrial</h3>
+                            <p>Optimización de procesos productivos y sistemas organizacionales.</p>
+                            <span class="career-area">Ingeniería</span>
+                        </div>
+                        <div class="career-card">
+                            <h3>Ingeniería en Gestión Empresarial</h3>
+                            <p>Administración y gestión de empresas con enfoque tecnológico.</p>
+                            <span class="career-area">Administración</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Página de Contacto -->
+        <section id="contacto" class="page">
+            <div class="container">
+                <div class="hero">
+                    <h1>Contacto</h1>
+                    <p>¿Tienes dudas sobre el sistema o necesitas más información?</p>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <h3>Dirección</h3>
+                            <p>
+                                <strong>Unidad Tomás Aquino</strong><br>
+                                Calzada Tecnológico No. 12950<br>
+                                Fracc. Tomás Aquino, Tijuana, Baja California<br>
+                                C.P. 22414
+                            </p>
+                            <p>
+                                <strong>Unidad Otay</strong><br>
+                                Blvd. Industrial No. 18881<br>
+                                Fracc. Tecnológico, Tijuana, Baja California<br>
+                                C.P. 22430
+                            </p>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <h3>Teléfono</h3>
+                            <p>664 607 8400</p>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <h3>Email</h3>
+                            <p><a href="mailto:webmaster@tijuana.tecnm.mx">webmaster@tijuana.tecnm.mx</a></p>
+                        </div>
+                    </div>
+                    <!-- Formulario de comentarios eliminado a petición del usuario -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Instituto Tecnológico de Tijuana. Sistema de Recomendación Vocacional IA.</p>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Procesando tus respuestas...</p>
+        </div>
+    </div>
+
+    <!-- Modal para información de carrera -->
+    <div class="modal" id="careerModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeCareerModal()">&times;</span>
+            <div id="careerDetails">
+                <!-- Detalles de la carrera -->
+            </div>
+        </div>
+    </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script>
+            // URL base para el backend. En local se usa http://localhost:3000.
+            // En producción sustituye por la URL pública del backend (ej. https://mi-backend.onrender.com)
+            window.API_BASE = window.API_BASE || 'http://localhost:3000';
+        </script>
+        <script src="app.js"></script>
+</body>
+</html>
